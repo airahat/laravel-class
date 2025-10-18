@@ -1,0 +1,37 @@
+@extends("./../layouts/master")
+@section("title", "About Us!")
+
+@section("content")
+
+@php
+
+    $name ="Rahat";
+    $name ="Rayhan";
+
+
+@endphp
+
+
+    <h1 class="text-danger">This is a test page</h1>
+    <p>My name is <?php //echo $name; ?></p>
+    <p>My name is {{$name}}</p>
+    @for ($i = 1; $i < 15; $i++)
+        <li>The number is {{$i}}</li>
+    @endfor
+    @if(true)
+        <h1>true</h1>
+    @endif
+    @switch("Rahat")
+        @case("Rahat")
+            <h1>This is Rahat</h1>
+        @break
+
+        @case("Rayhan")
+            <h1>This is Boss</h1>
+        @break
+
+        @default
+            <h1>No match found</h1>
+    
+    @endswitch
+@endsection
