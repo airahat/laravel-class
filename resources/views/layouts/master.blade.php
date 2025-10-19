@@ -5,9 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
-
     <title>@yield("title")</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.css') }}">
+    @yield("styles")
 </head>
 
 <body>
@@ -22,10 +22,13 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/">Home</a>
+                        <a class="nav-link {{ request()->is("/")? 'bg-dark text-white rounded': '' }}"   href="/">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/about">About</a>
+                        <a class="nav-link {{ request()->is("about")? 'bg-dark text-white rounded': '' }}" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ (request()->is("student*") || request()->is("create-students"))? 'bg-dark text-white rounded': '' }}" href="/students">Students</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -56,6 +59,7 @@
 
     @yield("content")
     <script src="{{ asset('assets/js/bootstrap.bundle.js') }}"></script>
+    @yield("scripts")
 </body>
 
 </html>
